@@ -3,10 +3,34 @@ Release branches are created from the `develop` branch. For example, say version
 
     $ git checkout -b release-1.2 develop
     Switched to a new branch "release-1.2"
-    $ bumpversion minor
-    Files modified successfully, version bumped to 1.2.
+    $ ./bumpversion.sh minor
+    Bump version: 1.1.5 -> 1.2.0
 
-After creating a new branch and switching to it, we bump the version number. Here, [bumpversion](https://github.com/peritus/bumpversion) will change some files in the working copy to reflect the new version. Then, the bumped version number is committed and tagged.
+    Remember to:
+
+        1. Update CHANGELOG.md
+ 
+           <last commits messages>
+
+        2. Commit changes:
+
+        $ git commit -s -m "Bump version 1.1.5 -> 1.2.0" config/app.php CHANGELOG.md
+
+        3. Merge to master branch:
+
+        $ git checkout master
+        $ git merge --no-ff release-1.2
+
+        4. Tag the tree:
+
+        $ git tag -m "Version 1.2.0" v1.2.0
+
+        5. Merge to develop branch:
+
+        $ git checkout develop
+        $ git merge --no-ff release-1.2
+
+After creating a new branch and switching to it, we bump the version number. Here, [bumpversion.sh](https://github.com/pacoorozco/probind/blob/master/bumpversion.sh) will change some files in the working copy to reflect the new version. The script will remember you to follow next steps to release a new version.
 
 This new branch may exist there for a while, until the release may be rolled out definitely. During that time, bug fixes may be applied in this branch (rather than on the `develop` branch). **Adding large new features here is strictly prohibited**. They must be merged into develop, and therefore, wait for the next big release.
 
