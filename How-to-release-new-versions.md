@@ -16,13 +16,16 @@ Release branches are created from the `develop` branch. For example, say version
 
         $ git commit -s -m "Bump version 1.1.5 -> 1.2.0" config/app.php CHANGELOG.md
 
-        3. Merge to master branch:
+        3. Push this branch to GitHub, in order to others know you are working on it.
+
+        $ git push origin release-1.2
+
+        4. Work with this branch, add bug fixes and final changes. Once you want to release version, create a PR to master.
+
+        5. Tag the tree, from master:
 
         $ git checkout master
-        $ git merge --no-ff release-1.2
-
-        4. Tag the tree:
-
+        $ git pull origin master
         $ git tag -m "Version 1.2.0" v1.2.0
 
         5. Merge to develop branch:
@@ -35,13 +38,14 @@ After creating a new branch and switching to it, we bump the version number. Her
 This new branch may exist there for a while, until the release may be rolled out definitely. During that time, bug fixes may be applied in this branch (rather than on the `develop` branch). **Adding large new features here is strictly prohibited**. They must be merged into develop, and therefore, wait for the next big release.
 
 ## Finishing a release branch
-When the state of the release branch is ready to become a real release, some actions need to be carried out. First, the release branch is merged into `master` (since every commit on master is a new release by definition). Finally, the changes made on the release branch need to be merged back into `develop`, so that future releases also contain these bug fixes.
+When the state of the release branch is ready to become a real release, some actions need to be carried out. 
 
-    $ git checkout master
-    Switched to branch 'master'
-    $ git merge --no-ff release-1.2
-    Merge made by recursive.
-    (Summary of changes)
+First, the release branch is merged into `master` (since every commit on master is a new release by definition). Create a PR from release branch to `master`. Some test will automatically be called. Accept PR to merge changes on `master`.
+
+Create a tag for this `master` and a release, too.
+
+Finally, the changes made on the release branch need to be merged back into `develop`, so that future releases also contain these bug fixes.
+
     $ git checkout develop
     Switched to branch 'develop'
     $ git merge --no-ff release-1.2
