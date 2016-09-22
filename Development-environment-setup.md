@@ -20,9 +20,15 @@ To give you an insight to my development process for ProBIND, here’s an exampl
 
     $ git clone https://github.com/pacoorozco/probind.git probind
 
-1. Run Composer to install the Composer dependencies and run Laravel’s bootstrap file generation tool.
+1. Configure Laravel:
 
     $ cd /var/www/probind
+
+    $ cp .env.example .env
+
+    $ php artisan key:generate
+
+1. Run Composer to install the Composer dependencies and run Laravel’s bootstrap file generation tool.
 
     $ composer install
 
@@ -41,6 +47,8 @@ To give you an insight to my development process for ProBIND, here’s an exampl
     
     192.168.10.10     homestead.local
 
-1. Run `vagrant up` to launch a new virtual machine and wait until setup is complete.
+1. Run `vagrant up` to launch a new virtual machine and wait until setup is complete
+
+    $ vagrant up
 
 After these steps are done, I can point my web browser to `homestead.local` to see a development version of ProBIND running. 
