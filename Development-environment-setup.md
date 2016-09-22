@@ -13,6 +13,10 @@ To give you an insight to my development process for ProBIND, here’s an exampl
 
     $ sudo dpkg -i vagrant_1.8.5_x86_64.deb 
    
+* **Bower** - Follow [this instructions](https://bower.io/) to install it:
+
+    $ sudo npm install -g bower
+
 ## Development setup
 1. Clone the Git repository for ProBIND.
 
@@ -31,6 +35,10 @@ To give you an insight to my development process for ProBIND, here’s an exampl
 1. Run Composer to install the Composer dependencies and run Laravel’s bootstrap file generation tool.
 
     $ composer install
+
+1. Install Bower dependencies:
+
+    $ bower install
 
 1. Configure Homestead environment:
 
